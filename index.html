@@ -24,6 +24,41 @@
       <p class="intro-note">A selection of moving-image work.<br>Available for collaborations worldwide.</p>
     </section>
 
+
+    <section class="featured-project" aria-labelledby="featured-project-title">
+      <div class="featured-project-heading">
+        <span>FEATURED PROJECT</span>
+        <span>MUSIC VIDEO / 2026</span>
+      </div>
+      <div class="featured-project-frame">
+        <video
+          class="featured-project-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="https://pub-ff245f5fe7564345a5b111dc65c82361.r2.dev/mv/thumbnail-%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%20%D1%84%D0%B0%D0%B7%D0%B0.png"
+          aria-label="Просто фаза — music video">
+          <source src="https://pub-ff245f5fe7564345a5b111dc65c82361.r2.dev/mv/%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%20%D0%A4%D0%B0%D0%B7%D0%B0.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+      <div class="featured-project-caption">
+        <h2 id="featured-project-title">Просто фаза</h2>
+        <span>MUSIC VIDEO</span>
+      </div>
+    </section>
+    <style>
+      .featured-project{margin:clamp(3.5rem,8vw,7rem) 0 clamp(4rem,9vw,8rem)}
+      .featured-project-heading,.featured-project-caption{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+      .featured-project-heading{padding:0 0 1rem;border-bottom:1px solid var(--line, currentColor);font:500 10px/1.4 'DM Mono',monospace;letter-spacing:.08em}
+      .featured-project-frame{margin-top:1rem;background:#111;overflow:hidden}
+      .featured-project-video{display:block;width:100%;height:auto;max-height:82vh;aspect-ratio:16/9;object-fit:contain;background:#111}
+      .featured-project-caption{padding-top:1rem}
+      .featured-project-caption h2{margin:0;font:500 clamp(1.15rem,2vw,1.65rem)/1.2 'Manrope',sans-serif}
+      .featured-project-caption span{font:500 10px/1.4 'DM Mono',monospace;letter-spacing:.08em;opacity:.65}
+      @media(max-width:600px){.featured-project-video{aspect-ratio:4/3}.featured-project-heading{font-size:9px}}
+    </style>
+
     <section class="collections" aria-label="Portfolio categories">
       <div class="section-top"><span>SELECTED WORK</span><span>01 — 03</span></div>
       <a class="collection-card collection-video" href="video-projects/">
@@ -58,5 +93,25 @@
     </section>
   </main>
   <footer class="site-footer"><span>YOANNA ZABCHEVA</span><span>© <span id="year"></span></span><a href="#contact">CONTACT ME ↗</a><a href="https://www.instagram.com/sminduh_/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></footer>
+
+  <script>
+    (() => {
+      const video = document.querySelector('.featured-project-video');
+      if (!video) return;
+      video.addEventListener('pointerenter', () => {
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          video.muted = true;
+          const playback = video.play();
+          if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+        }
+      });
+      video.addEventListener('pointerleave', () => {
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          video.pause();
+          video.currentTime = 0;
+        }
+      });
+    })();
+  </script>
   <script src="script.js"></script>
 </body></html>
