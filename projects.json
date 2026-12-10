@@ -22,11 +22,11 @@
   "video": "Prosto faza.mp4",
   "thumbnail": "thumbnail-Просто фаза.png",
   "description": "",
-  "titleAlt": "Prosto Faza"
+  "titleAlt": ""
  },
  {
   "slug": "obichash-li-me",
-  "title": "Обичаш ли ме",
+  "title": "Обичаш ли ме?",
   "category": "music-videos",
   "role": "Director of Photography",
   "year": "",
@@ -34,30 +34,30 @@
   "video": "Obichash li me.mp4",
   "thumbnail": "thumbnail-Обичаш Ли Ме.png",
   "description": "",
-  "titleAlt": "Obichash Li Me"
+  "titleAlt": ""
  },
  {
   "slug": "sredna-zemya",
-  "title": "Средна Земя",
+  "title": "Middle earth",
   "category": "short-films",
   "role": "Director",
-  "year": "",
+  "year": "2025",
   "folder": "sredna-zemya",
   "video": "Sredna zemya.mp4",
   "thumbnail": "thumbnail-Средна Земя.png",
-  "description": "",
-  "titleAlt": "Sredna Zemya"
+  "description": "https://kinematograf.bg/middle-ground-film",
+  "titleAlt": "Средна Земя"
  },
  {
   "slug": "zhivot-na-visoko",
-  "title": "Живот на високо",
+  "title": "Life in the high region",
   "category": "short-films",
   "role": "Director",
-  "year": "",
+  "year": "2022",
   "folder": "zhivot-na-visoko",
   "video": "Zhivot na visoko.mp4",
   "thumbnail": "thumbnail-Живот На Високо.png",
-  "description": "",
-  "titleAlt": "Zhivot Na Visoko"
+  "description": "https://kinematograf.bg/life-in-the-high-region-film",
+  "titleAlt": "Живот на високо"
  }
 ]
