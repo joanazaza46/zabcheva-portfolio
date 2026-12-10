@@ -1,10 +1,13 @@
 const CATS={"music-videos":"Music Videos","short-films":"Short Films"};
 const hdr=`<header><a class="logo" href="index.html">${SITE.name}</a><nav>
 <a href="index.html#music-videos">Music Videos</a><a href="index.html#short-films">Short Films</a>
-<a href="index.html#about">About</a><a href="#footer">Contact</a></nav></header>`;
-// Visual Diary link: add <a href="visual-diary.html">Visual Diary</a> to nav above when that page exists.
+<a href="visual-diary.html">Visual Diary</a><a href="index.html#about">About</a><a href="#footer">Contact</a></nav></header>`;
+const ICON={
+ Email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ Instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+ Vimeo:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>'};
 function footer(){
-  const ln=[["Email","mailto:"+SITE.email],["Instagram",SITE.instagram],["Vimeo",SITE.vimeo]].filter(x=>x[1]).map(([n,u])=>`<a href="${u}" ${n==="Email"?"":'target="_blank" rel="noopener"'}>${n}</a>`).join("");
+  const ln=[["Email","mailto:"+SITE.email],["Instagram",SITE.instagram],["Vimeo",SITE.vimeo]].filter(x=>x[1]).map(([n,u])=>`<a href="${u}" aria-label="${n}" title="${n}" ${n==="Email"?"":'target="_blank" rel="noopener"'}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg></a>`).join("");
   document.body.insertAdjacentHTML("beforeend",`<footer id="footer"><h4>${SITE.name}</h4><div class="flinks">${ln}</div>
   <button class="mail" id="mailBtn" title="Click to copy">${SITE.email}</button><span class="copied" id="copied" aria-live="polite"></span></footer>`);
   document.getElementById("mailBtn").onclick=async()=>{
@@ -57,4 +60,5 @@ async function project(){
   const g=document.getElementById("more");if(g)others.forEach(o=>g.append(card(o)));
   footer();
 }
-document.body.dataset.page==="home"?home():project();
+function diary(){document.getElementById("hdr").outerHTML=hdr;footer()}
+({home,project,diary})[document.body.dataset.page]();
