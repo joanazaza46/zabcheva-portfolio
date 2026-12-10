@@ -1,8 +1,16 @@
 const CATS={"music-videos":"Music Videos","short-films":"Short Films"};
 const hdr=`<header><a class="logo" href="index.html">${SITE.name}</a><nav>
 <a href="index.html#music-videos">Music Videos</a><a href="index.html#short-films">Short Films</a>
-<a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></header>`;
-const ftr=`<footer>© ${new Date().getFullYear()} ${SITE.name}</footer>`;
+<a href="index.html#about">About</a><a href="#footer">Contact</a></nav></header>`;
+// Visual Diary link: add <a href="visual-diary.html">Visual Diary</a> to nav above when that page exists.
+function footer(){
+  const ln=[["Email","mailto:"+SITE.email],["Instagram",SITE.instagram],["Vimeo",SITE.vimeo]].filter(x=>x[1]).map(([n,u])=>`<a href="${u}" ${n==="Email"?"":'target="_blank" rel="noopener"'}>${n}</a>`).join("");
+  document.body.insertAdjacentHTML("beforeend",`<footer id="footer"><h4>${SITE.name}</h4><div class="flinks">${ln}</div>
+  <button class="mail" id="mailBtn" title="Click to copy">${SITE.email}</button><span class="copied" id="copied" aria-live="polite"></span></footer>`);
+  document.getElementById("mailBtn").onclick=async()=>{
+    try{await navigator.clipboard.writeText(SITE.email);document.getElementById("copied").textContent="Copied to clipboard";
+    setTimeout(()=>document.getElementById("copied").textContent="",2000)}catch(e){}};
+}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const load=()=>fetch("projects.json").then(r=>r.json());
 
@@ -10,8 +18,8 @@ function card(p){
   const a=document.createElement("a");a.className="card";a.href="project.html?p="+encodeURIComponent(p.slug);
   a.innerHTML=`<div class="thumb"><img loading="lazy" alt="${esc(p.title)}" src="${mediaUrl(p.folder,p.thumbnail)}"><video muted loop playsinline preload="none"></video></div>
   <h3>${esc(p.title)}</h3><p>${esc(p.role)}${p.year?", "+esc(p.year):""}</p>`;
-  const v=a.querySelector("video"),start=()=>{if(!v.src)v.src=mediaUrl(p.folder,p.video);a.classList.add("playing");v.play().catch(()=>{})},
-  stop=()=>{a.classList.remove("playing");v.pause()};
+  const v=a.querySelector("video"),start=()=>{if(!v.src)v.src=mediaUrl(p.folder,p.video);a.classList.add("playing");document.body.classList.add("has-playing");v.play().catch(()=>{})},
+  stop=()=>{a.classList.remove("playing");v.pause();if(!document.querySelector(".card.playing"))document.body.classList.remove("has-playing")};
   a.addEventListener("mouseenter",start);a.addEventListener("mouseleave",stop);
   a.addEventListener("focus",start);a.addEventListener("blur",stop);
   if(matchMedia("(hover:none)").matches){ // touch: play the card nearest the screen centre
@@ -32,10 +40,7 @@ async function home(){
     items.length?items.forEach(p=>g.append(card(p))):g.innerHTML='<p class="empty">Coming soon.</p>';
   }
   document.getElementById("aboutText").textContent=SITE.about;
-  const l=document.getElementById("links");
-  [["Instagram",SITE.instagram],["Vimeo",SITE.vimeo]].forEach(([n,u])=>{if(u)l.insertAdjacentHTML("beforeend",`<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`)});
-  document.getElementById("mail").href="mailto:"+SITE.email;document.getElementById("mail").textContent=SITE.email;
-  document.body.insertAdjacentHTML("beforeend",ftr);
+  footer();
 }
 
 async function project(){
@@ -46,10 +51,10 @@ async function project(){
   const others=list.filter(x=>x.category===p.category&&x.slug!==p.slug);
   m.innerHTML=`<a class="back" href="index.html#${p.category}">Back to ${CATS[p.category]||"work"}</a>
   <video class="player" controls playsinline preload="metadata" poster="${mediaUrl(p.folder,p.thumbnail)}" src="${mediaUrl(p.folder,p.video)}"></video>
-  <h1>${esc(p.title)}</h1><p class="meta">${esc(p.titleBg&&p.titleBg!==p.title?p.titleBg+" · ":"")}${esc(p.role)}${p.year?" · "+esc(p.year):""}</p>
+  <h1>${esc(p.title)}</h1><p class="meta">${esc(p.titleAlt?p.titleAlt+" · ":"")}${esc(p.role)}${p.year?" · "+esc(p.year):""}</p>
   ${p.description?`<p class="desc">${esc(p.description)}</p>`:""}
   ${others.length?'<h2 style="margin-top:4rem">More '+(CATS[p.category]||"")+'</h2><div class="grid" id="more"></div>':""}`;
   const g=document.getElementById("more");if(g)others.forEach(o=>g.append(card(o)));
-  document.body.insertAdjacentHTML("beforeend",ftr);
+  footer();
 }
 document.body.dataset.page==="home"?home():project();
