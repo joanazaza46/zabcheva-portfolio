@@ -1,0 +1,56 @@
+{
+  "site": {
+    "name": "YOANNA ZABCHEVA",
+    "role": "CINEMATOGRAPHER, VISUAL ARTIST",
+    "instagram": "https://www.instagram.com/",
+    "email": "hello@example.com",
+    "heroProjectId": "wild-heart",
+    "intro": "Images, people and the spaces between."
+  },
+  "projects": [
+    {
+      "id": "wild-heart",
+      "title": "WILD HEART",
+      "category": "music-video",
+      "credit": "DOP",
+      "thumbnail": "https://media.zabcheva.com/mv/thumbnail-Wild%20Heart.png",
+      "video": "https://media.zabcheva.com/mv/Wild%20Heart.mp4",
+      "hero": true
+    },
+    {
+      "id": "prosto-faza",
+      "title": "ПРОСТО ФАЗА",
+      "category": "music-video",
+      "credit": "DOP",
+      "thumbnail": "https://media.zabcheva.com/mv/thumbnail-%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%20%D1%84%D0%B0%D0%B7%D0%B0.png",
+      "video": "https://media.zabcheva.com/mv/%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%20%D0%A4%D0%B0%D0%B7%D0%B0.mp4"
+    },
+    {
+      "id": "obichas-li-me",
+      "title": "ОБИЧАШ ЛИ МЕ",
+      "category": "music-video",
+      "credit": "DOP",
+      "thumbnail": "https://media.zabcheva.com/mv/thumbnail-Obichas%20li%20me.png",
+      "video": "https://media.zabcheva.com/mv/Obichas%20li%20me.mp4"
+    },
+    {
+      "id": "sredna-zemya",
+      "title": "СРЕДНА ЗЕМЯ",
+      "category": "short-film",
+      "credit": "DIRECTOR",
+      "thumbnail": "https://media.zabcheva.com/sf/thumbnail-Sredna%20zemya.png",
+      "video": "https://media.zabcheva.com/sf/Sredna%20zemya.mp4"
+    },
+    {
+      "id": "zhivot-na-visoko",
+      "title": "ЖИВОТ НА ВИСОКО",
+      "category": "short-film",
+      "credit": "DIRECTOR",
+      "thumbnail": "https://media.zabcheva.com/sf/thumbnail-Zhivot%20na%20visoko.png",
+      "video": "https://media.zabcheva.com/sf/Zhivot%20na%20visoko.mp4"
+    }
+  ],
+  "filmPhotography": [],
+  "drawings": [],
+  "behindTheScenes": []
+}
