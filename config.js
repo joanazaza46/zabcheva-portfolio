@@ -1,14 +1,12 @@
-// ===== EDIT THESE =====
 window.SITE = {
-  name: "YOUR NAME",                       // shown in header + hero
-  tagline: "Cinematographer & Director",
-  // Public URL of your R2 bucket (r2.dev URL or custom domain), NO trailing slash
-  r2Base: "https://pub-XXXXXXXX.r2.dev",
-  heroStart: 5,   // seconds into Wild Heart where the looping showreel starts
-  heroEnd: 25,    // seconds where it loops back
-  about: "Write 2–3 sentences about yourself here: where you're based, what you shoot, what draws you to the image.",
-  email: "you@example.com",
-  instagram: "https://instagram.com/yourhandle",
+  name: "Joanna Zabcheva",
+  tagline: "Cinematographer & Visual Artist",
+  r2Base: "https://pub-ff245f5fe7564345a5b111dc65c82361.r2.dev",
+  heroStart: 6,
+  heroEnd: 25,
+  about: "Cinematographer and visual artist. Working with moving images, light and atmosphere. Interested in intimate stories, human presence and the poetry of everyday life.",
+  email: "joanazaza46@gmail.com",
+  instagram: "https://www.instagram.com/sminduh_/",
   vimeo: ""
 };
 window.mediaUrl = (folder, file) =>
