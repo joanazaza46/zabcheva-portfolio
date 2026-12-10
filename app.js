@@ -9,7 +9,7 @@ const ICON={
 function footer(){
   const ln=[["Email","mailto:"+SITE.email],["Instagram",SITE.instagram],["Vimeo",SITE.vimeo]].filter(x=>x[1]).map(([n,u])=>`<a href="${u}" aria-label="${n}" title="${n}" ${n==="Email"?"":'target="_blank" rel="noopener"'}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg></a>`).join("");
   document.body.insertAdjacentHTML("beforeend",`<footer id="footer"><h4>${SITE.name}</h4><div class="flinks">${ln}</div>
-  <button class="mail" id="mailBtn" title="Click to copy">${SITE.email}</button><span class="copied" id="copied" aria-live="polite"></span></footer>`);
+  <div class="mailwrap"><button class="mail" id="mailBtn" title="Click to copy">${SITE.email}</button><span class="copied" id="copied" aria-live="polite"></span></div></footer>`);
   document.getElementById("mailBtn").onclick=async()=>{
     try{await navigator.clipboard.writeText(SITE.email);document.getElementById("copied").textContent="Copied to clipboard";
     setTimeout(()=>document.getElementById("copied").textContent="",2000)}catch(e){}};
@@ -60,5 +60,11 @@ async function project(){
   const g=document.getElementById("more");if(g)others.forEach(o=>g.append(card(o)));
   footer();
 }
-function diary(){document.getElementById("hdr").outerHTML=hdr;footer()}
+function diary(){
+  document.getElementById("hdr").outerHTML=hdr;
+  const shapes=["","tall","","sq","","","tall","","sq","","tall",""];
+  const sec=(t,n)=>`<div class="dsec"><h3>${t}</h3><div class="ph-grid">${Array.from({length:n},(_,i)=>`<div class="ph ${shapes[i%shapes.length]}"></div>`).join("")}</div></div>`;
+  document.getElementById("diaryGrid").innerHTML=sec("Digital photographs",12)+sec("Analog photographs",12)+sec("Drawings",6);
+  footer();
+}
 ({home,project,diary})[document.body.dataset.page]();
