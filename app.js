@@ -1,13 +1,29 @@
 const CATS={"music-videos":"Music Videos","short-films":"Short Films"};
-const hdr=`<header><a class="logo" href="index.html">${SITE.name}</a><nav>
-<a href="index.html#music-videos">Music Videos</a><a href="index.html#short-films">Short Films</a>
-<a href="visual-diary.html">Visual Diary</a><a href="index.html#about">About</a><a href="#footer">Contact</a></nav></header>`;
+const HOME=document.body.dataset.page==="home",BASE=HOME?"":"index.html";
+const hdr=`<header><a class="logo" href="${HOME?"#top":"index.html"}">${SITE.name}</a><nav>
+<a href="${BASE}#music-videos">Music Videos</a><a href="${BASE}#short-films">Short Films</a>
+<a href="visual-diary.html">Visual Diary</a><a href="${BASE}#about">About</a><a href="#footer">Contact</a></nav></header>`;
+function setupHeader(){
+  document.getElementById("hdr").outerHTML=hdr;
+  const h=document.querySelector("header"),hero=document.querySelector(".hero");
+  const upd=()=>h.classList.toggle("over",!!hero&&scrollY<hero.offsetHeight-70);
+  upd();addEventListener("scroll",upd,{passive:true});
+  // reliable in-page jumps (re-checks the position once layout has settled)
+  document.addEventListener("click",e=>{
+    const l=e.target.closest("a[href]");if(!l)return;
+    const u=new URL(l.href,location.href);
+    if(u.pathname!==location.pathname||!u.hash)return;
+    const t=u.hash==="#top"?document.body:document.querySelector(u.hash);if(!t)return;
+    e.preventDefault();t.scrollIntoView({behavior:"smooth"});
+    setTimeout(()=>{if(Math.abs(t.getBoundingClientRect().top)>4&&u.hash!=="#top")t.scrollIntoView()},900);
+  });
+}
 const ICON={
- Email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ Behance:'<text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="800" font-family="Arial,sans-serif" fill="currentColor" stroke="none">Bē</text>',
  Instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
  Vimeo:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>'};
 function footer(){
-  const ln=[["Email","mailto:"+SITE.email],["Instagram",SITE.instagram],["Vimeo",SITE.vimeo]].filter(x=>x[1]).map(([n,u])=>`<a href="${u}" aria-label="${n}" title="${n}" ${n==="Email"?"":'target="_blank" rel="noopener"'}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg></a>`).join("");
+  const ln=[["Instagram",SITE.instagram],["Behance",SITE.behance||"https://www.behance.net/joanka02"],["Vimeo",SITE.vimeo]].filter(x=>x[1]).map(([n,u])=>`<a href="${u}" aria-label="${n}" title="${n}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg></a>`).join("");
   document.body.insertAdjacentHTML("beforeend",`<footer id="footer"><h4>${SITE.name}</h4><div class="flinks">${ln}</div>
   <div class="mailwrap"><button class="mail" id="mailBtn" title="Click to copy">${SITE.email}</button><span class="copied" id="copied" aria-live="polite"></span></div></footer>`);
   document.getElementById("mailBtn").onclick=async()=>{
@@ -33,7 +49,7 @@ function card(p){
 
 async function home(){
   const list=await load(),hero=list.find(p=>p.hero)||list[0];
-  document.getElementById("hdr").outerHTML=hdr;
+  setupHeader();
   document.getElementById("heroTitle").innerHTML=`${esc(SITE.name)}<small>${esc(SITE.tagline)}</small>`;
   const v=document.getElementById("heroVid");v.src=mediaUrl(hero.folder,hero.video);
   v.addEventListener("loadedmetadata",()=>{v.currentTime=SITE.heroStart;v.play().catch(()=>{})});
@@ -47,7 +63,7 @@ async function home(){
 }
 
 async function project(){
-  document.getElementById("hdr").outerHTML=hdr;
+  setupHeader();
   const slug=new URLSearchParams(location.search).get("p"),list=await load(),p=list.find(x=>x.slug===slug),m=document.getElementById("main");
   if(!p){m.innerHTML='<p>Project not found. <a href="index.html">Back to all work</a></p>';return}
   document.title=p.title+" — "+SITE.name;
@@ -61,10 +77,10 @@ async function project(){
   footer();
 }
 function diary(){
-  document.getElementById("hdr").outerHTML=hdr;
-  const shapes=["","tall","","sq","","","tall","","sq","","tall",""];
-  const sec=(t,n)=>`<div class="dsec"><h3>${t}</h3><div class="ph-grid">${Array.from({length:n},(_,i)=>`<div class="ph ${shapes[i%shapes.length]}"></div>`).join("")}</div></div>`;
-  document.getElementById("diaryGrid").innerHTML=sec("Digital photographs",12)+sec("Analog photographs",12)+sec("Drawings",6);
+  setupHeader();
+  const w=[1.5,1,1.5,1,1.5,1];
+  const sec=(t,n)=>`<div class="dsec"><h3>${t}</h3><div class="ph-row">${Array.from({length:n},(_,i)=>`<div class="ph" style="flex-grow:${w[i%w.length]}"></div>`).join("")}</div></div>`;
+  document.getElementById("diaryGrid").innerHTML=sec("Digital photographs",6)+sec("Analog photographs",6)+sec("Drawings",4);
   footer();
 }
 ({home,project,diary})[document.body.dataset.page]();
