@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media check</title>
+<style>body{font:15px system-ui;background:#15171a;color:#ebe7df;padding:1.5rem}a{color:#c9b78a;word-break:break-all}p{margin:.5rem 0}.ok{color:#7fd18b}.bad{color:#ff7a7a}</style>
+<h1>Media check</h1><p>Open this page on your live site at /check.html. ✓ loaded, ✗ failed (click the link to see the error R2 returns).</p><div id="o"></div>
+<script src="config.js"></script>
+<script>
+fetch("projects.json").then(r=>r.json()).then(list=>{
+  const o=document.getElementById("o");
+  list.forEach(p=>{
+    [["image",p.thumbnail],["video",p.video]].forEach(([t,f])=>{
+      const u=mediaUrl(p.folder,f),row=document.createElement("p");
+      row.innerHTML=`<span>…</span> ${t}: <a href="${u}" target="_blank">${decodeURIComponent(u.replace(SITE.r2Base,""))}</a>`;
+      o.append(row);const s=row.firstChild,ok=()=>{s.textContent="✓";s.className="ok"},bad=()=>{s.textContent="✗";s.className="bad"};
+      const el=document.createElement(t==="image"?"img":"video");
+      el.onload=el.onloadedmetadata=ok;el.onerror=bad;el.preload="metadata";el.src=u;
+    });
+  });
+}).catch(e=>document.getElementById("o").textContent="Could not load projects.json: "+e);
+</script>

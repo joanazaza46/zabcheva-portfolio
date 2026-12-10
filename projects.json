@@ -1,0 +1,7 @@
+[
+  {"slug":"wild-heart","title":"Wild Heart","titleBg":"Wild Heart","category":"music-videos","role":"Director of Photography","year":"","folder":"wild-heart","video":"Wild Heart.mp4","thumbnail":"thumbnail-Wild Heart.png","description":"","hero":true},
+  {"slug":"prosto-faza","title":"Prosto Faza","titleBg":"Просто фаза","category":"music-videos","role":"Director of Photography","year":"","folder":"prosto-faza","video":"Prosto faza.mp4","thumbnail":"thumbnail-Просто фаза.png","description":""},
+  {"slug":"obichash-li-me","title":"Obichash Li Me","titleBg":"Обичаш ли ме","category":"music-videos","role":"Director of Photography","year":"","folder":"obichash-li-me","video":"Obichash li me.mp4","thumbnail":"thumbnail-Обичаш Ли Ме.png","description":""},
+  {"slug":"sredna-zemya","title":"Sredna Zemya","titleBg":"Средна Земя","category":"short-films","role":"Director","year":"","folder":"sredna-zemya","video":"Sredna zemya.mp4","thumbnail":"thumbnail-Средна Земя.png","description":""},
+  {"slug":"zhivot-na-visoko","title":"Zhivot Na Visoko","titleBg":"Живот на високо","category":"short-films","role":"Director","year":"","folder":"zhivot-na-visoko","video":"Zhivot na visoko.mp4","thumbnail":"thumbnail-Живот На Високо.png","description":""}
+]
